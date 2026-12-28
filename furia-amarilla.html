@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furia Amarilla</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--amarillo:#ffd400;--negro:#000;--papel:#fff8d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--amarillo);color:var(--negro);font:17px/1.6 "Work Sans",sans-serif}
+header,main,footer{max-width:760px;margin:auto;padding:24px 20px}
+h1{font:400 clamp(4rem,21vw,10rem)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:32px 0 16px}
+h2{font:400 2rem/1.2 Anton,Impact,sans-serif;margin:0}
+nav{border-block:4px solid var(--negro);padding:8px 0}
+nav a{display:block;color:inherit;font-weight:600;padding:6px 0}
+article{background:var(--negro);color:var(--papel);padding:24px 20px;margin-bottom:24px}
+article h2{color:var(--amarillo)}
+audio{width:100%;margin:16px 0}
+summary{cursor:pointer;color:var(--amarillo);font-weight:600}
+.letra{white-space:pre-line}
+.aviso{font-size:.9rem;color:var(--amarillo)}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor}
+</style>
+</head>
+<body>
+<header>
+  <h1>Furia Amarilla</h1>
+  <p>Canciones de la Grada de Animnación Furia Amarilla</p>
+  <nav id="indice" aria-label="Canciones"></nav>
+</header>
+<main id="canciones"></main>
+<footer>Furia Amarilla</footer>
+
+<script>
+/* ===== EDITA SOLO ESTE BLOQUE =====
+   1. Guarda tus MP3 en una carpeta "audios" junto a este archivo.
+   2. Pega cada letra entre las comillas invertidas ` `
+   3. Para añadir una canción, copia un bloque { ... },          */
+const canciones = [
+  { titulo: "ALÉ ALÉ", audio: "audios/aleale.mp3", letra: `Ale ale aleooo
+  Ale ale aleooo
+  Hoy tienes que vencer
+  Vamos campeón` },
+  { titulo: "AMARILLO EL CORAZÓN (HIMNO)", audio: "https://gfajaen.github.io/gfa/amarilloelcorazon.mp3", letra: `Como ruge la Marea Amarilla
+  Como canta fuerte hoy nuestra afición
+  Por el pecho hoy me suben las cosquillas
+  A ganar Jaén Paraíso Interior
+
+  Son guerreros en la pista dan la vida
+  Regalando siempre su alma de león
+  Por la puerta grande siempre es la salida
+  A ganar Jaén Paraíso Interior
+
+  Vamos Jaén, los colores de mi piel
+  Grita fuerte la afición, Amarillo el corazón
+  Vamos Jaén, hoy se visten por los pies
+  Superhéroes del balón, con coraje e ilusión
+
+  Vamos Jaén, que retumbe el pabellón
+  Nuestro grito es pasión, somos fuego y corazón
+  Lo, lo lo lo lo, lo, lo lo lo lo
+  Loo, lo lo lo, looo, lo looooo
+
+  Como canta Piturdín por las esquinas
+  Del Olivo Arena a pleno pulmón
+  Animando a la provincia más querida
+  A ganar Jaén Paraíso Interior
+
+  En el viento va el orgullo de mi tierra
+  Con valores que jamás van a caer
+  Son titanes que dominan la batalla
+  Y su historia nunca deja de crecer
+
+  Vamos Jaén, los colores de mi piel
+  Grita fuerte la afición, Amarillo el corazón
+  Vamos Jaén, hoy se visten por los pies
+  Superhéroes del balón, con coraje e ilusión
+
+  Vamos Jaén, que retumbe el pabellón
+  Nuestro grito es pasión, somos fuego y corazón
+  Lo, lo lo lo lo, lo, lo lo lo lo
+  Loo, lo lo lo, looo, lo looooo
+  Lo, lo lo lo lo, lo, lo lo lo lo
+  Loo, lo lo lo, looo, lo looooo` },
+  { titulo: "AQUÍ EN LA GRADA", audio: "https://gfajaen.github.io/gfa/aquienlagrada.mp3", letra: `Aquí en la grada
+  Está tu hinchada
+  Soy un Lagarto
+  En las buenas y en las malas
+
+  Un sentimientooo
+  Que llevo dentro
+  Soy amarillo
+  Si no lo canto revientoooo
+
+  Lolololo x5` },
+  { titulo: "COMO NO TE VOY A QUERER", audio: "https://gfajaen.github.io/gfa/comonotevoyaquerer.mp3", letra: `Como no te voy a querer (2)
+  Si fuiste campeón de copa por cuarta vez` },
+  { titulo: "DE PEQUEÑO", audio: "https://gfajaen.github.io/gfa/depequeno.mp3", letra: `De pequeño yo te empecé a seguir (palmas)
+  Poco a poco me enamore de ti, (palmas)
+  cuando juegues siempre estaré a tu lado,
+  no me falles Jaén, yo nunca te he fallado.
+
+  Lololololo lolololo (palmas)
+  Lololololo lolololo (palmas)
+  Lololololo lolololo lolololo lololololo` },
+  { titulo: "DESDE CHICO EN LA SALOBREJA", audio: "https://gfajaen.github.io/gfa/desdechicoenlasalobreja.mp3", letra: `Desde chico en la Salobreja
+  Defendiendo siempre tus colores
+  Poco a poco ha pasado el tiempo
+  Y ahora diriges a nuestros campeones
+  Dani Rodríguez estamos contigo
+  Desde el principio has creado escuela
+  Eres historia viva de este equipo
+  Llevando siempre a Jaén por bandera
+  Lololololo` },
+  { titulo: "DICEN QUE ESTAMOS LOCOS", audio: "https://gfajaen.github.io/gfa/dicenqueestamoslocos.mp3", letra: `Dicen que estamos locos de la cabeza.
+  Pero eso a ellos no les interesa.
+  Vamos Jaén que tú eres toda mi vida.
+  Aunque algunos digan que eres mi ruinaaa.
+  Oooooh Mi Jaén.
+  Ooooh mi Jaén.` },
+  { titulo: "EL CASTILLO", audio: "https://gfajaen.github.io/gfa/elcastillo.mp3", letra: `El Castillo de nuestra ciudad
+  Verá siempre a un equipo ganar
+  El equipo que mas huevos tiene
+  El equipo que animamos sin parar...
+  Lolololololo (x4)
+  El Olivo contigo revienta
+  Cada vez que tu juegas allí
+  Y la Furia contigo animando
+  Soy un lagarto del Jaén hasta morir
+  Lolololololo (x4)` },
+  { titulo: "EL QUE SEA DEL JAÉN", audio: "https://gfajaen.github.io/gfa/elqueseadeljaen.mp3", letra: `El que sea del Jaén que de las palmas.
+  El que sea del Jaén que de las palmas
+  El que sea del Jaén que de las palmas.
+  El que sea del Jaén que de las palmas.
+  Eoeoeoeoeoeoe (palmas)
+  Eoeoeoeoeoeoe (palmas)
+  Eoeoeoeoeoeoe (palmas)
+  Eoeoeoeoeoeoe (palmas)` },
+  { titulo: "ENTRE UN TE QUIERO", audio: "https://gfajaen.github.io/gfa/entreuntequiero.mp3", letra: `Entre un te quiero y te quiero
+  Vamos remontando al cielo
+  Y no puedo arrepentirme
+  De este amoooor
+  Animar a mi Jaén
+  Es pa mi un privilegio
+  Porque somos los guardianes
+  Del Olivo
+  Lololololololo` },
+  { titulo: "ES LA BANDA DEL JAÉN", audio: "https://gfajaen.github.io/gfa/eslabandadeljaen.mp3", letra: `Es la banda del Jaén
+  Es la banda del campeón
+  Nos vestimos de amarillo
+  Como nuestro corazón
+  Nos dejamos la garganta
+  Nos dejamos mucho más
+  Lo que nunca dejaremos
+  Es en las gradas de animar
+  Yo soy así
+  Soy amarillo
+  Desde que era muy pequeño
+  Yo te sigo
+  Yo soy así
+  Soy un lagarto
+  Nuestros colores
+  Por España paseando` },
+  { titulo: "JAÉN ESCUCHA", audio: "https://gfajaen.github.io/gfa/jaenescucha.mp3", letra: `Jaén escucha
+  Esta es tu grada
+  Furia no falla
+  Vaya donde vaya
+  Lolololololo` },
+  { titulo: "JAÉN TE QUIERO", audio: "https://gfajaen.github.io/gfa/jaentequiero.mp3", letra: `Lo lolololl lolololo
+  Jaén te quieroooo` },
+  { titulo: "LA GENTE SE PREGUNTA", audio: "https://gfajaen.github.io/gfa/lagentesepregunta.mp3", letra: `La gente se pregunta
+  (La gente se pregunta)
+  Quienes somos
+  (Quienes somos)
+  Nosotros le decimos
+  (Nosotros le decimos)
+  Quienes somos
+  (Quienes somos)
+
+  Bi-Campeones de Copa
+  Bi-Campeones de Copa` },
+  { titulo: "OHH MI JAÉN", audio: "https://gfajaen.github.io/gfa/ohmijaen.mp3", letra: `Ohhhh mi Jaén,
+  Hoy tienes que vencer,
+  Vamos a ganar la Copa,
+  y el Olivo lo va a ver` },
+  { titulo: "OTRA VEZ MI JAÉN", audio: "https://gfajaen.github.io/gfa/otravezmijaen.mp3", letra: `Otra vez mi Jaén
+  Otra vez vengo a verte
+  Otra vez con la Furia
+  Otra vez con mi gente
+  Hasta el día en que me muera
+  Yo estaré en esta grada
+  Que yo no cumplo años
+  Yo cumplo temporadas` },
+  { titulo: "QUÉ BONITO ES", audio: "https://gfajaen.github.io/gfa/quebonitoes.mp3", letra: `Qué bonito es,
+  Cuando salgo de casa,
+  Y me voy al Olivo,
+  A animar a mi equipo` },
+  { titulo: "RECORREMOS KILÓMETROS", audio: "https://gfajaen.github.io/gfa/recorremoskilometros.mp3", letra: `Recorremos kilómetros
+  Superamos obstáculos
+  Solo por ti
+  Por ti Jaén` },
+  { titulo: "SI ME DAS A ELEGIR", audio: "https://gfajaen.github.io/gfa/simedasaelegir.mp3", letra: `Si me das a elegir
+  Entre Jaén y la riqueza
+  Con esa grandeza
+  Que llevas contigo
+  Ay.....Jaén
+  Me quedo contigo
+  Si me das a elegir
+  Entre Jaén y la gloria
+  Para escribir nuestra historia
+  Que llevas contigo
+  Ay.....Jaén
+  Me quedo contigo
+
+  Lololllolo(x4)
+
+  Ay Jaén, me quedo contigo` },
+  { titulo: "SOMOS LA FURIA", audio: "https://gfajaen.github.io/gfa/somoslafuria.mp3", letra: `Somos la Furia
+  Los que siempre animamos
+  Cada partido
+  Contigo reventamos
+  Nunca te rindas
+  Yo te estaré animando
+  Somos la Furia
+  Los que nunca fallamos` },
+  { titulo: "SOMOS LA FURIA AMARILLA", audio: "https://gfajaen.github.io/gfa/somoslafuriaamarilla.mp3", letra: `Somos la Furia Amarilla
+  Contigo siempre estaremos
+  Defendiendo tus colores
+  Por ti siempre moriremos
+  Lololo lolololo` },
+  { titulo: "SOY", audio: "https://gfajaen.github.io/gfa/soy.mp3", letra: `Soy
+  Un lagarto yo soy
+  A donde vayas voy
+  Quiero verte ganar` },
+  { titulo: "TE QUIERO", audio: "https://gfajaen.github.io/gfa/tequiero.mp3", letra: `Te quiero, te quiero, te quiero
+  Donde juegues te sigo, te sigo, te sigo
+  Así es como te animo, te animo, te animo
+  Así son los lagartos, lagartos, lagartos
+  Lolololo, lolollolo` },
+  { titulo: "UN DÍA DE PARTIDO", audio: "https://gfajaen.github.io/gfa/undiadepartido.mp3", letra: `Un día de partido
+  Al Olivo llegarás
+  Paseando tus colores
+  Por toda la ciudad
+  No importa con quien juegues
+  Venimos a ganar
+  Jaén yo te amo
+  Contigo hasta el final
+  Aleee aleee aleeeee (4)
+  Jaén de mi alma
+  Hoy quiero verte ganar
+  Aquí está tu marea
+  La que no te va a fallar
+  Aleee aleee aleeee (3)
+  Yo nunca te fallaré` },
+  { titulo: "UNA PASIÓN", audio: "https://gfajaen.github.io/gfa/unapasion.mp3", letra: `Una pasión (palmas)
+  dentro de mí (palmas)
+  Mi corazón (palmas)
+  late por ti
+  Lolololo...` },
+  { titulo: "VAMOS JAÉN PARAÍSO INTERIOR", audio: "https://gfajaen.github.io/gfa/vamosjaenparaisointerior.mp3", letra: `Lo lo lo lo
+  Lo lo lo lo
+  Vamos Jaén Paraíso Interior` },
+  { titulo: "VAMOS LAGARTOS", audio: "https://gfajaen.github.io/gfa/vamoslagartos.mp3", letra: `Vamos, vamos lagartos
+  Es una fuerte pasión
+  Esta marea está loca
+  Loca por verte ganar` },
+  { titulo: "VAMOS MI JAÉN", audio: "https://gfajaen.github.io/gfa/vamosmijaen.mp3", letra: `Vamos mi Jaén
+  Vamos campeón
+  Lo lolo lo
+  Lolo lolo lo
+  Vamos mi Jaén
+  Vamos campeón
+  Lo lolo lo
+  Lolo lo lo` },
+ ];
+/* ===== FIN DE LA ZONA EDITABLE ===== */
+
+const crear = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+canciones.forEach((c, i) => {
+  const id = "cancion-" + (i + 1);
+  document.getElementById("indice").append(crear("a", { href: "#" + id, textContent: c.titulo }));
+  const art = crear("article", { id });
+  const audio = crear("audio", { controls: true, preload: "none", src: c.audio });
+  const aviso = crear("p", { className: "aviso", hidden: true, textContent: "No se encuentra el audio: " + c.audio });
+  audio.onerror = () => aviso.hidden = false;
+  audio.onplay = () => document.querySelectorAll("audio").forEach(a => a !== audio && a.pause());
+  const det = crear("details");
+  det.append(crear("summary", { textContent: "Ver letra" }), crear("p", { className: "letra", textContent: c.letra }));
+  art.append(crear("h2", { textContent: c.titulo }), audio, aviso, det);
+  document.getElementById("canciones").append(art);
+});
+</script>
+</body>
+</html>
