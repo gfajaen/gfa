@@ -6,7 +6,7 @@
 <title>Furia Amarilla</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--amarillo:#ffd400;--negro:#000;--papel:#fff8d6}
+:root{--amarillo:#ffd400;--negro:#000000;--papel:#fff8d6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--amarillo);color:var(--negro);font:17px/1.6 "Work Sans",sans-serif}
@@ -14,7 +14,7 @@ header,main,footer{max-width:760px;margin:auto;padding:24px 20px}
 h1{font:400 clamp(4rem,21vw,10rem)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:32px 0 16px}
 h2{font:400 2rem/1.2 Anton,Impact,sans-serif;margin:0}
 nav{border-block:4px solid var(--negro);padding:8px 0}
-nav a{display:block;color:inherit;font-weight:600;padding:6px 0}
+nav a{display:block;color:inherit;font-weight:600;padding:6px 0;text-decoration:none}
 article{background:var(--negro);color:var(--papel);padding:24px 20px;margin-bottom:24px}
 article h2{color:var(--amarillo)}
 audio{width:100%;margin:16px 0}
@@ -40,6 +40,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor}
    1. Guarda tus MP3 en una carpeta "audios" junto a este archivo.
    2. Pega cada letra entre las comillas invertidas ` `
    3. Para añadir una canción, copia un bloque { ... },          */
+
+
 const canciones = [
   { titulo: "ALÉ ALÉ", audio: "audios/aleale.mp3", letra: `Ale ale aleooo
   Ale ale aleooo
